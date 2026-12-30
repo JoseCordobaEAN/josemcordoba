@@ -1,12 +1,17 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 
+import { createHead } from '@unhead/vue/client'
 import { flushPromises, mount } from '@vue/test-utils'
+import { createMemoryHistory } from 'vue-router'
 import App from '../App.vue'
-import router from '../router'
+import { pages, renderPage } from '../entry-server'
+import { createAppRouter } from '../router'
+
+const router = createAppRouter(createMemoryHistory())
 
 async function mountHome() {
   await router.push('/')
-  return mount(App, { global: { plugins: [router] } })
+  return mount(App, { global: { plugins: [router, createHead()] } })
 }
 
 describe('App', () => {
@@ -39,11 +44,53 @@ describe('App', () => {
     await router.push('/privacy')
     await flushPromises()
     expect(wrapper.get('h1').text()).toBe('Privacy and cookies')
-    expect(document.title).toContain('Privacy and cookies')
+    await vi.waitFor(() => expect(document.title).toContain('Privacy and cookies'))
   })
 
-  it('sends unknown addresses to the home page', async () => {
+  it('shows a not-found page for unknown addresses', async () => {
+    const wrapper = await mountHome()
     await router.push('/does-not-exist')
-    expect(router.currentRoute.value.path).toBe('/')
+    await flushPromises()
+    expect(wrapper.get('h1').text()).toBe('This page does not exist')
+  })
+})
+
+describe('built pages', () => {
+  const template =
+    '<!DOCTYPE html><html lang="en"><head></head><body><div id="app"></div></body></html>'
+  const build = async (path: string) =>
+    new DOMParser().parseFromString(await renderPage(path, template), 'text/html')
+
+  it('lists every page with a fixed address', () => {
+    expect(pages.map(({ path }) => path)).toEqual(['/', '/privacy'])
+  })
+
+  it.each(pages)('has the text and its own details at $path', async ({ path }) => {
+    const page = await build(path)
+    const only = (selector: string) => {
+      const found = page.querySelectorAll(selector)
+      expect(found).toHaveLength(1)
+      return found[0]!
+    }
+    const url = `https://josemcordoba.com${path}`
+
+    expect(only('h1').textContent).not.toBe('')
+    expect(only('title').textContent).toContain('Jose Manuel Córdoba Castillo')
+    expect(only('meta[name="author"]').getAttribute('content')).toBe('Jose Manuel Córdoba Castillo')
+    const description = only('meta[name="description"]').getAttribute('content')!
+    expect(description.length).toBeGreaterThanOrEqual(100)
+    expect(only('meta[property="og:description"]').getAttribute('content')).toBe(description)
+    expect(only('link[rel="canonical"]').getAttribute('href')).toBe(url)
+    expect(only('meta[property="og:url"]').getAttribute('content')).toBe(url)
+    expect(only('meta[property="og:image"]').getAttribute('content')).toMatch(/^https:/)
+    expect(JSON.parse(only('script[type="application/ld+json"]').textContent!)).toMatchObject({
+      '@type': 'Person',
+    })
+  })
+
+  it('keeps the not-found page out of search engines', async () => {
+    const page = await build('/404')
+    expect(page.querySelector('meta[name="robots"]')?.getAttribute('content')).toBe('noindex')
+    expect(page.querySelector('link[rel="canonical"]')).toBeNull()
   })
 })

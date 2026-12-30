@@ -6,31 +6,28 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Jose Manuel Córdoba is a technology and AI leader in Málaga, Spain, who helps organizations adopt AI in the way they plan, build and deliver products.">
-    <meta name="author" content="Jose Manuel Córdoba Castillo">
-    <title>Jose Manuel Córdoba Castillo</title>
-    <link rel="canonical" href="https://josemcordoba.com/">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Jose Manuel Córdoba Castillo">
-    <meta property="og:url" content="https://josemcordoba.com/">
-    <meta property="og:title" content="Jose Manuel Córdoba Castillo · Technology and AI leader">
-    <meta property="og:description" content="Jose Manuel Córdoba is a technology and AI leader in Málaga, Spain, who helps organizations adopt AI in the way they plan, build and deliver products.">
-    <!-- Made from design/share-image.html. -->
-    <meta property="og:image" content="https://josemcordoba.com/share.png">
-    <meta property="og:image:type" content="image/png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="I lead teams through the shift to AI. Jose Manuel Córdoba Castillo, technology and AI leader in Málaga, Spain.">
-    <meta name="twitter:card" content="summary_large_image">
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Jose Manuel Córdoba Castillo",
-        "jobTitle": "Technology and AI leader",
-        "url": "https://josemcordoba.com/",
-        "sameAs": ["https://www.linkedin.com/in/jose-m-cordoba/"]
+    <!-- src/pageHead.ts adds the title and the details for search engines and link previews. -->
+    <script>
+      // While a new version is being released, a script can be missing for a moment. The page then
+      // stays readable, and reloads once by itself. It does not reload after a reload, so it cannot
+      // get stuck in a loop.
+      document.documentElement.classList.add('js')
+      function onSiteFailed() {
+        document.documentElement.classList.remove('js')
+        var visit = performance.getEntriesByType('navigation')[0]
+        if (!visit || visit.type === 'reload') return
+        setTimeout(function () {
+          location.reload()
+        }, 2000)
       }
+      addEventListener('site-failed', onSiteFailed)
+      addEventListener(
+        'error',
+        function (event) {
+          if (event.target.tagName === 'SCRIPT') onSiteFailed()
+        },
+        true,
+      )
     </script>
   </head>
   <body>

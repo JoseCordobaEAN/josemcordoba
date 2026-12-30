@@ -5,7 +5,7 @@
   // Only static files, which Cloudflare serves for free. There is no server code.
   "assets": {
     "directory": "./dist",
-    // Unknown addresses open the home page, as the router expects.
-    "not_found_handling": "single-page-application",
+    // Unknown addresses get dist/404.html, with status 404.
+    "not_found_handling": "404-page",
   },
 }

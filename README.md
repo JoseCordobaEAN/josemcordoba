@@ -46,8 +46,10 @@ npm run format
 
 Key files & conventions
 
-- Entry: `src/main.ts` mounts the app and registers the router.
-- Router: `src/router/index.ts` — add route records here.
+- Entry: `src/app.ts` creates the app and router, and `src/main.ts` starts them in the browser.
+- Router: `src/router/index.ts` — add route records here, with a title and description in `meta`. The build then writes the page to its own HTML file and adds it to the sitemap.
+- Page details for search engines and link previews: `src/pageHead.ts`, with the shared ones in `src/content/site.ts`.
+- Prerendering: `src/entry-server.ts` and `scripts/prerender.ts` run at the end of `npm run build`. Components also run there, without a browser, so use `window` and `document` only in `onMounted` or event handlers.
 - Home page text: `src/content/home.ts`.
 - Privacy notice: `src/views/PrivacyView.vue`.
 - Journey photos and clips: `src/assets/journey/`. Clips play on large screens with a mouse; other visitors get a circle transition. Every frame of a clip must be a keyframe, so it can follow the scroll.

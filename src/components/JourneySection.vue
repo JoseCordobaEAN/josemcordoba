@@ -127,7 +127,7 @@ onBeforeUnmount(() => {
     ref="section"
     aria-label="Introduction"
     :data-tone="time < 0.5 ? 'light' : 'dark'"
-    class="relative h-[650svh]"
+    class="journey relative h-[650svh]"
   >
     <div class="sticky top-0 h-svh overflow-hidden" :style="{ backgroundColor: background }">
       <div class="@container relative mx-auto h-full max-w-page">
@@ -205,3 +205,10 @@ onBeforeUnmount(() => {
     </div>
   </section>
 </template>
+
+<style scoped>
+/* Without its script the journey cannot move, so show only the first scene. */
+:root:not(.js) .journey {
+  height: 100svh;
+}
+</style>
