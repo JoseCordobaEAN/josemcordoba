@@ -10,7 +10,7 @@ import { ai } from '@/content/home'
 const title = streamText(ai.title, 200, 80)
 const intro = streamText(ai.intro, title.end, 36)
 
-const playing = useInView(useTemplateRef<HTMLElement>('intro'), 0.5, '15%', true)
+const playing = useInView(useTemplateRef<HTMLElement>('introBlock'), 0.5, '15%', true)
 // Far in the past, so nothing waits for an introduction that has not begun.
 const introStart = ref(-Infinity)
 watch(playing, (now) => {
@@ -44,7 +44,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
     class="overflow-x-clip bg-ink text-white"
   >
     <div class="mx-auto max-w-page px-6 py-24 md:px-10 md:py-36">
-      <div ref="intro">
+      <div ref="introBlock">
         <h2
           id="ai-title"
           class="max-w-[24ch] text-4xl leading-[1.08] font-medium tracking-[-0.03em] text-balance text-highlight md:text-6xl"
