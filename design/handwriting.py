@@ -2,7 +2,7 @@
 
 Every letter is a pen line through a few points. The script gives those lines the width of a pen
 and writes:
-  src/assets/fonts/jose-hand.woff2     the font for short notes (lowercase, J, M, C, digits, some marks)
+  src/assets/fonts/jose-hand.woff2     the font for short notes, in English and Spanish
   src/assets/logos/signature.svg       the full signature
   src/components/signatureStrokes.ts   the same signature as separate strokes, so it can be written
 
@@ -69,10 +69,103 @@ ACUTE = [(0, 134), (22, 172)]
 for plain, accented, at in [('a', 'á', 42), ('e', 'é', 36), ('i', 'í', 14), ('o', 'ó', 38), ('u', 'ú', 36)]:
     width, strokes = LETTERS[plain]
     LETTERS[accented] = (width, strokes[:1 if plain == 'i' else None] + [[(x + at, y) for x, y in ACUTE]])
-LETTERS['ñ'] = (92, LETTERS['n'][1] + [[(14, 134), (30, 150), (48, 138), (66, 152)]])
+TILDE = [(14, 134), (30, 150), (48, 138), (66, 152)]
+LETTERS['ñ'] = (92, LETTERS['n'][1] + [TILDE])
 LETTERS["'"] = LETTERS['’']
 
-# The two capitals, as Bézier curves over the original signature. There y grows downwards.
+# Capitals are about 260 high, like the M, and start with the same open sweep as the signature.
+LETTERS |= {
+    'A': (150, [[(-14, 14), (0, 2), (36, 84), (84, 200), (114, 262)], [(114, 262), (118, 130), (116, 16), (130, 0), (158, 26)],
+                [(22, 84), (74, 96), (142, 102)]]),
+    'B': (128, [[(36, 246), (24, 120), (14, 0)], [(-6, 200), (34, 248), (88, 260), (118, 224), (92, 162), (40, 136)],
+                [(40, 136), (98, 132), (118, 76), (88, 14), (38, -2), (-2, 22)]]),
+    'D': (152, [[(36, 244), (24, 120), (14, 2)], [(-8, 200), (34, 248), (96, 254), (142, 190), (130, 86), (78, 16), (14, 2), (-14, 20)]]),
+    'E': (108, [[(114, 220), (96, 256), (52, 250), (30, 204), (46, 152), (80, 138)], [(80, 138), (28, 122), (4, 68), (22, 12), (62, 0), (116, 34)]]),
+    'F': (96, [[(-10, 204), (28, 244), (84, 240), (142, 260)], [(78, 242), (64, 120), (46, 22), (20, -2), (-8, 14)], [(26, 124), (68, 128), (110, 140)]]),
+    'G': (132, [[(128, 208), (118, 252), (80, 256), (34, 196), (8, 104), (20, 22), (56, 0), (96, 50), (114, 118)],
+                [(114, 118), (104, 30), (88, -60), (52, -104), (14, -82), (42, -34), (96, 0), (142, 26)]]),
+    'H': (150, [[(-8, 204), (22, 246), (36, 214), (24, 100), (12, 0)], [(130, 262), (116, 130), (112, 20), (126, 0), (158, 26)], [(0, 112), (66, 124), (134, 134)]]),
+    'I': (62, [[(-12, 204), (20, 244), (56, 252), (46, 130), (32, 28), (6, -2), (-22, 16)]]),
+    'K': (142, [[(-8, 204), (22, 246), (36, 214), (24, 100), (12, 0)], [(126, 254), (82, 178), (24, 116)], [(42, 132), (78, 68), (106, 8), (122, 0), (150, 26)]]),
+    'L': (118, [[(84, 208), (88, 252), (60, 260), (42, 200), (34, 100), (22, 20), (-2, -2), (-12, 16), (14, 22), (58, 2), (94, 2), (126, 30)]]),
+    'N': (150, [[(-14, 14), (0, 2), (18, 80), (42, 235), (56, 264), (68, 235), (82, 110), (96, 6)], [(96, 6), (110, 110), (126, 214), (148, 260), (172, 246)]]),
+    'O': (142, [[(92, 258), (42, 226), (8, 130), (16, 30), (56, -2), (108, 48), (134, 150), (116, 232), (80, 252), (70, 218), (104, 202), (156, 224)]]),
+    'P': (112, [[(36, 246), (24, 120), (10, 0)], [(-6, 200), (34, 248), (92, 258), (124, 214), (100, 146), (52, 114), (20, 122)]]),
+    'Q': (146, [[(92, 258), (42, 226), (8, 130), (16, 30), (56, -2), (108, 48), (134, 150), (120, 234), (84, 256)], [(52, 54), (86, 12), (124, -18), (160, -2)]]),
+    'R': (136, [[(36, 246), (24, 120), (10, 0)], [(-6, 200), (34, 248), (92, 258), (122, 214), (96, 148), (36, 120)], [(36, 120), (70, 70), (98, 10), (114, 0), (144, 26)]]),
+    'S': (108, [[(120, 208), (110, 252), (72, 258), (42, 214), (60, 158), (88, 106), (80, 34), (38, -2), (0, 12), (-8, 44)]]),
+    'T': (96, [[(-14, 204), (24, 242), (84, 238), (154, 260)], [(82, 240), (70, 120), (54, 22), (28, -2), (0, 14)]]),
+    'U': (152, [[(-10, 206), (18, 248), (32, 214), (18, 110), (20, 20), (54, 2), (98, 70), (124, 180), (134, 254)], [(134, 254), (120, 110), (118, 18), (132, 0), (160, 26)]]),
+    'V': (116, [[(-10, 206), (18, 250), (34, 210), (38, 90), (42, 0)], [(42, 0), (78, 100), (112, 216), (138, 258), (162, 244)]]),
+    'W': (184, [[(-10, 206), (18, 250), (32, 210), (30, 90), (34, 0)], [(34, 0), (70, 90), (100, 190)], [(100, 190), (98, 90), (104, 0)],
+                [(104, 0), (144, 110), (176, 218), (202, 258), (226, 244)]]),
+    'X': (136, [[(-10, 206), (20, 250), (46, 220), (72, 110), (98, 12), (116, 0), (144, 26)], [(138, 256), (76, 138), (2, 0)]]),
+    'Y': (124, [[(-10, 206), (16, 250), (32, 214), (26, 142), (48, 116), (92, 160), (122, 250)],
+                [(122, 250), (102, 100), (76, -40), (42, -104), (8, -84), (32, -34), (86, 0), (132, 26)]]),
+    'Z': (124, [[(-6, 208), (30, 248), (78, 242), (128, 256)], [(128, 256), (66, 128), (0, 4)], [(0, 4), (40, 16), (88, 0), (132, 26)]]),
+}
+for plain, accented, at in [('A', 'Á', 112), ('E', 'É', 64), ('I', 'Í', 48), ('O', 'Ó', 76), ('U', 'Ú', 68)]:
+    width, strokes = LETTERS[plain]
+    LETTERS[accented] = (width, strokes + [[(x + at, y + 146) for x, y in ACUTE]])
+LETTERS['Ñ'] = (150, LETTERS['N'][1] + [[(x + 62, y + 150) for x, y in TILDE]])
+LETTERS['Ü'] = (152, LETTERS['U'][1] + [[(x, 288), (x + 2, 292)] for x in (54, 96)])
+LETTERS['ü'] = (96, LETTERS['u'][1] + [[(x, 138), (x + 2, 142)] for x in (22, 58)])
+
+# Marks. The Spanish ones are the usual ones turned around, hanging a little below the line.
+for plain, turned in ['?¿', '!¡']:
+    width, strokes = LETTERS[plain]
+    LETTERS[turned] = (width, [[(width - x, 104 - y) for x, y in stroke] for stroke in strokes])
+OPEN_QUOTE = [(20, 230), (7, 210), (12, 186)]
+LETTERS |= {
+    ':': (34, [[(8, 3), (11, 6)], [(8, 78), (11, 81)]]),
+    ';': (34, [[(14, 8), (12, -10), (0, -30)], [(10, 78), (13, 81)]]),
+    '…': (108, [[(x, 3), (x + 3, 6)] for x in (8, 44, 80)]),
+    '–': (118, [[(8, 58), (58, 62), (104, 64)]]),
+    '—': (186, [[(8, 58), (90, 62), (172, 66)]]),
+    '‘': (30, [OPEN_QUOTE]),
+    '“': (58, [OPEN_QUOTE, [(x + 28, y) for x, y in OPEN_QUOTE]]),
+    '”': (58, [[(16, 230), (6, 186)], [(44, 230), (34, 186)]]),
+    '«': (92, [[(40, 92), (8, 54), (36, 14)], [(78, 92), (46, 54), (74, 14)]]),
+    '»': (92, [[(10, 92), (40, 54), (6, 14)], [(48, 92), (78, 54), (44, 14)]]),
+    '(': (56, [[(50, 250), (14, 170), (6, 60), (30, -40)]]),
+    ')': (56, [[(16, 250), (40, 170), (34, 60), (-4, -40)]]),
+    '/': (62, [[(44, 250), (6, -30)]]),
+    '&': (134, [[(128, 6), (98, 22), (52, 112), (38, 170), (60, 198), (84, 172), (58, 112), (14, 62), (14, 12), (52, -2), (98, 40), (118, 94)]]),
+    '@': (170, [[(104, 126), (80, 138), (54, 104), (56, 62), (78, 56), (102, 96), (110, 132)],
+                [(110, 132), (102, 78), (118, 56), (146, 84), (154, 140), (122, 194), (68, 198), (16, 138), (8, 56), (44, -8), (112, 0)]]),
+    '#': (120, [[(46, 190), (32, 0)], [(90, 190), (76, 0)], [(6, 124), (118, 134)], [(0, 60), (110, 70)]]),
+    '%': (134, [[(38, 190), (14, 166), (16, 122), (38, 116), (52, 156), (36, 190)], [(112, 194), (12, -2)],
+                [(102, 74), (78, 50), (80, 6), (102, 0), (116, 40), (100, 74)]]),
+    '=': (96, [[(8, 92), (82, 98)], [(4, 50), (78, 56)]]),
+    '*': (70, [[(34, 214), (28, 146)], [(4, 196), (58, 164)], [(6, 164), (56, 198)]]),
+    '€': (108, [[(104, 156), (82, 190), (44, 172), (16, 96), (28, 10), (62, 0), (98, 28)], [(-6, 112), (72, 120)], [(-10, 74), (64, 82)]]),
+    '$': (98, [[(90, 158), (70, 188), (36, 178), (32, 138), (62, 102), (72, 48), (44, 4), (6, 18)], [(58, 222), (38, -32)]]),
+}
+LETTERS['"'] = LETTERS['”']
+
+
+def moved(strokes, by):
+    return [[(x + by, y) for x, y in stroke] for stroke in strokes]
+
+
+# Pairs that the pen writes in one go. The browser swaps them in by itself.
+F, T, H = LETTERS['f'][1][0], LETTERS['t'][1][0], LETTERS['h'][1]
+LIGATURES = {
+    'ff': (118, [F, *moved([F], 56), [(2, 90), (60, 98), (124, 104)]]),
+    'fi': (108, [F, [(2, 90), (48, 98), (74, 94), (68, 40), (74, 6), (88, 3), (116, 26)], [(80, 138), (82, 142)]]),
+    'fl': (110, [[(86, 235), (60, 238), (40, 190), (30, 100), (24, 0), (16, -82), (-4, -104)], *moved(LETTERS['l'][1], 62), [(2, 90), (62, 100)]]),
+    'tt': (112, [T, *moved([T], 52), [(-6, 104), (54, 112), (118, 118)]]),
+    'll': (98, [[(24, 235), (13, 120), (8, 32), (16, 4), (32, 6), (50, 60), (64, 150), (74, 222)], [(74, 222), (63, 120), (58, 32), (66, 4), (82, 3), (106, 26)]]),
+    'ss': (126, [LETTERS['s'][1][0], [(120, 80), (104, 92), (88, 78), (96, 54), (112, 32), (104, 6), (80, -2), (60, 12)]]),
+    'ee': (156, [[(8, 40), (40, 50), (64, 76), (50, 100), (24, 84), (7, 40), (20, 5), (48, 1), (82, 30), (116, 46), (138, 70), (126, 92), (102, 78), (86, 38), (98, 4), (126, 1), (166, 28)]]),
+    'oo': (166, [[(50, 100), (20, 80), (6, 38), (22, 2), (50, 8), (70, 48), (66, 84), (46, 100), (48, 82), (88, 82), (130, 96)],
+                 [(130, 96), (102, 76), (90, 36), (106, 2), (134, 8), (152, 46), (148, 80), (130, 96), (132, 78), (174, 84)]]),
+    'th': (152, [T, *moved(H, 56), [(-6, 104), (40, 112), (94, 124)]]),
+    'qu': (192, [BOWL, [(76, 96), (70, 0), (62, -108)], [(62, -108), (78, -50), (96, 30), (108, 95)], *moved(LETTERS['u'][1], 96)]),
+    'rr': (122, [[(14, 95), (6, 0)], [(8, 30), (24, 76), (44, 98), (58, 86), (74, 95)], [(74, 95), (66, 0)], [(68, 30), (84, 72), (106, 95), (126, 86)]]),
+}
+
+# The two capitals of the signature, as Bézier curves over the original signature. There y grows downwards.
 J = [(440, 257), (415, 262), (396, 258), (396, 240), (396, 205), (455, 165), (498, 165), (516, 165), (513, 185),
      (505, 205), (490, 245), (468, 290), (440, 322), (420, 345), (400, 353), (382, 352), (365, 351), (356, 343),
      (357, 333), (360, 310), (410, 302), (455, 300)]
@@ -180,7 +273,7 @@ def slanted(strokes):
 
 def glyphs():
     """Every letter as (width, lines), slanted, still 100 high."""
-    result = {letter: (width, slanted(strokes)) for letter, (width, strokes) in LETTERS.items()}
+    result = {letter: (width, slanted(strokes)) for letter, (width, strokes) in (LETTERS | LIGATURES).items()}
     k = 2.1
     for letter, curve, left, width in [('J', J, 372, 240), ('C', C, 592, 236)]:
         result[letter] = (width, [[((x - left) * k, (300 - y) * k) for x, y in bezier(curve)]])
@@ -229,15 +322,63 @@ def write_signature():
         'export const strokes = [\n' + '\n'.join(strokes) + '\n]\n')
 
 
+def kerning(outlines, advances):
+    """Space between a capital and the letter after it, so every pair looks equally close.
+
+    Compares the shapes at each height, because a slanted capital hangs over the next letter. Small
+    letters after J, M and C keep the spacing of the signature.
+    """
+    # At least the distance between two points of an outline, so no height is skipped.
+    band = 40
+
+    def edges(letter):
+        left, right = {}, {}
+        for x, y in outlines[letter]:
+            level = round(y / band)
+            left[level] = min(x, left.get(level, x))
+            right[level] = max(x, right.get(level, x))
+        return left, right
+
+    single = [letter for letter in outlines if len(letter) == 1 and letter.isalpha()]
+    capitals = [letter for letter in single if letter.isupper()]
+    small = [letter for letter in single if letter.islower()]
+    shapes = {letter: edges(letter) for letter in capitals + small}
+    pairs = {}
+    for capital in capitals:
+        right = shapes[capital][1]
+        for letter in capitals + (small if capital not in 'JMC' else []):
+            wanted, most = (60, 420) if letter in capitals else (44, 100)
+            left = shapes[letter][0]
+            gaps = [left[level] + advances[capital] - right[near] for level in left for near in (level - 1, level, level + 1) if near in right]
+            if not gaps:
+                continue
+            move = round(max(-100, min(most, wanted - min(gaps))) / 5) * 5
+            if abs(move) >= 10:
+                pairs[capital, letter] = move
+    # The open sweep of most capitals reaches back into the space before them.
+    pairs |= {(' ', capital): 40 for capital in capitals if capital not in 'JMC'}
+    return pairs
+
+
+def features(names, pairs):
+    """The OpenType rules for ligatures and kerning."""
+    names = names | {' ': 'space'}
+    joined = '\n'.join(f'  sub {" ".join(names[c] for c in pair)} by {names[pair]};' for pair in LIGATURES)
+    spaced = '\n'.join(f'  pos {names[a]} {names[b]} {move};' for (a, b), move in pairs.items())
+    return f'languagesystem DFLT dflt;\nlanguagesystem latn dflt;\n' \
+           f'feature liga {{\n{joined}\n}} liga;\nfeature kern {{\n{spaced}\n}} kern;\n'
+
+
 def write_font():
+    from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
     from fontTools.fontBuilder import FontBuilder
     from fontTools.pens.t2CharStringPen import T2CharStringPen
 
     scale = 2.7
     made = glyphs()
-    names = {letter: f'uni{ord(letter):04X}' for letter in made}
+    names = {letter: '_'.join(f'uni{ord(c):04X}' for c in letter) for letter in made}
     order = ['.notdef', 'space', *names.values()]
-    charstrings, metrics = {}, {}
+    charstrings, metrics, inked = {}, {}, {}
     for name, width in [('.notdef', 300), ('space', 62 * scale)]:
         charstrings[name] = T2CharStringPen(round(width), None).getCharString()
         metrics[name] = (round(width), 0)
@@ -245,9 +386,11 @@ def write_font():
         advance = round((width + 7) * scale)
         p = T2CharStringPen(advance, None)
         left = 0
+        inked[letter] = []
         for line in lines:
             outline = [(x * scale, y * scale) for x, y in pen(line, 12, 0.35, 0.55, 14)]
             left = min(left, *(x for x, _ in outline))
+            inked[letter] += outline
             p.moveTo(outline[0])
             for c in curves(outline):
                 p.curveTo(*c)
@@ -256,17 +399,37 @@ def write_font():
         metrics[names[letter]] = (advance, round(left))
     fb = FontBuilder(1000, isTTF=False)
     fb.setupGlyphOrder(order)
-    fb.setupCharacterMap({32: 'space', 160: 'space', **{ord(letter): name for letter, name in names.items()}})
+    fb.setupCharacterMap({32: 'space', 160: 'space', **{ord(letter): name for letter, name in names.items() if len(letter) == 1}})
     fb.setupCFF('JoseHand', {'FullName': 'Jose Hand'}, charstrings, {})
     fb.setupHorizontalMetrics(metrics)
     fb.setupHorizontalHeader(ascent=760, descent=-320)
     fb.setupNameTable({'familyName': 'Jose Hand', 'styleName': 'Regular'})
     fb.setupOS2(sTypoAscender=760, sTypoDescender=-320, usWinAscent=800, usWinDescent=340, sxHeight=270)
     fb.setupPost()
+    pairs = kerning(inked, {letter: metrics[names[letter]][0] for letter in made})
+    addOpenTypeFeaturesFromString(fb.font, features(names, pairs))
     fb.font.flavor = 'woff2'
     target = ROOT / 'src/assets/fonts/jose-hand.woff2'
     target.parent.mkdir(exist_ok=True)
     fb.save(target)
+    check(target)
+
+
+
+def check(target):
+    """Stops if the finished font misses a character or a ligature that the site may need."""
+    from fontTools.ttLib import TTFont
+
+    font = TTFont(target)
+    small = 'abcdefghijklmnopqrstuvwxyzáéíóúüñ'
+    needed = small + small.upper() + '0123456789 !¡?¿.,:;…\'"‘’“”«»()-–—/&@#%+=*€$'
+    missing = [c for c in needed if ord(c) not in font.getBestCmap()]
+    joined = {tuple([first, *rest.Component]) for lookup in font['GSUB'].table.LookupList.Lookup
+              for table in lookup.SubTable for first, all in table.ligatures.items() for rest in all}
+    missing += [pair for pair in LIGATURES if tuple(f'uni{ord(c):04X}' for c in pair) not in joined]
+    if missing:
+        raise SystemExit(f'Missing in the font: {" ".join(missing)}')
+    print(f'{len(font.getBestCmap())} characters, {len(joined)} ligatures, {target.stat().st_size / 1024:.1f} KB')
 
 
 if __name__ == '__main__':
