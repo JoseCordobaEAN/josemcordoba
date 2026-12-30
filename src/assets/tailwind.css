@@ -1,6 +1,78 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/instrument-sans';
 
-body {
-  background-color: #f9fafb;
-  min-height: 100vh;
+/* Room for text beside the artwork: large screens, and phones held sideways. */
+@custom-variant wide {
+  @media (min-width: 64rem), (min-width: 40rem) and (orientation: landscape) {
+    @slot;
+  }
+}
+
+@custom-variant short (@media (max-height: 31rem));
+
+/* A computer screen zoomed in to about 300% or more. */
+@custom-variant zoomed (@media (max-width: 40rem) and (max-height: 26rem));
+
+/* Jose's handwriting, for short notes in lowercase. Made by design/handwriting.py. */
+@font-face {
+  font-family: 'Jose Hand';
+  src: url('./fonts/jose-hand.woff2') format('woff2');
+  font-display: swap;
+}
+
+@theme {
+  /* Shared page width: 80rem, growing on very wide screens. */
+  --container-page: max(80rem, min(75vw, 120rem));
+  --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-hand: 'Jose Hand', cursive;
+  --color-paper: #f3f8f8;
+  --color-ink: #08262c;
+  --color-muted: #45616a;
+  --color-line: #c5d6d8;
+  --color-accent: #006272;
+  --color-highlight: #ffc94d;
+}
+
+html {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+::selection {
+  background-color: var(--color-accent);
+  color: white;
+}
+
+/* A dark ring with a light one inside it, so one of the two shows on every background. */
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px white;
+}
+
+/* Sections take the focus after a menu link, so the next Tab continues there. */
+section:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .rise-2 {
+    animation-delay: 0.1s;
+  }
+
+  .rise-3 {
+    animation-delay: 0.25s;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(1.5rem);
+    }
+  }
 }
