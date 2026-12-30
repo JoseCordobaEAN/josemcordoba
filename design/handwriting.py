@@ -85,7 +85,8 @@ LETTERS |= {
     'G': (132, [[(128, 208), (118, 252), (80, 256), (34, 196), (8, 104), (20, 22), (56, 0), (96, 50), (114, 118)],
                 [(114, 118), (104, 30), (88, -60), (52, -104), (14, -82), (42, -34), (96, 0), (142, 26)]]),
     'H': (150, [[(-8, 204), (22, 246), (36, 214), (24, 100), (12, 0)], [(130, 262), (116, 130), (112, 20), (126, 0), (158, 26)], [(0, 112), (66, 124), (134, 134)]]),
-    'I': (62, [[(-12, 204), (20, 244), (56, 252), (46, 130), (32, 28), (6, -2), (-22, 16)]]),
+    # With a stroke at both ends, because "AI" must never look like "AJ".
+    'I': (76, [[(4, 242), (40, 250), (78, 254)], [(42, 250), (32, 120), (26, 2)], [(-12, 0), (24, 2), (62, 8)]]),
     'K': (142, [[(-8, 204), (22, 246), (36, 214), (24, 100), (12, 0)], [(126, 254), (82, 178), (24, 116)], [(42, 132), (78, 68), (106, 8), (122, 0), (150, 26)]]),
     'L': (118, [[(84, 208), (88, 252), (60, 260), (42, 200), (34, 100), (22, 20), (-2, -2), (-12, 16), (14, 22), (58, 2), (94, 2), (126, 30)]]),
     'N': (150, [[(-14, 14), (0, 2), (18, 80), (42, 235), (56, 264), (68, 235), (82, 110), (96, 6)], [(96, 6), (110, 110), (126, 214), (148, 260), (172, 246)]]),
@@ -142,6 +143,16 @@ LETTERS |= {
     '$': (98, [[(90, 158), (70, 188), (36, 178), (32, 138), (62, 102), (72, 48), (44, 4), (6, 18)], [(58, 222), (38, -32)]]),
 }
 LETTERS['"'] = LETTERS['”']
+LETTERS |= {
+    '<': (84, [[(70, 104), (8, 60), (62, 16)]]),
+    '>': (84, [[(10, 104), (70, 62), (4, 16)]]),
+    '→': (146, [[(6, 54), (60, 64), (130, 62)], [(94, 98), (132, 62), (86, 28)]]),
+    '←': (146, [[(134, 66), (70, 58), (10, 60)], [(50, 98), (8, 60), (42, 26)]]),
+    '↔': (170, [[(10, 60), (80, 64), (156, 62)], [(48, 96), (8, 60), (42, 28)], [(122, 96), (158, 62), (112, 28)]]),
+    '⇒': (150, [[(6, 78), (60, 84), (112, 82)], [(0, 42), (54, 46), (110, 44)], [(92, 112), (136, 64), (82, 14)]]),
+}
+# Typed as on a keyboard, shown as one arrow.
+ARROWS = {'->': '→', '<-': '←', '<->': '↔', '=>': '⇒'}
 
 
 def moved(strokes, by):
@@ -363,7 +374,7 @@ def kerning(outlines, advances):
 def features(names, pairs):
     """The OpenType rules for ligatures and kerning."""
     names = names | {' ': 'space'}
-    joined = '\n'.join(f'  sub {" ".join(names[c] for c in pair)} by {names[pair]};' for pair in LIGATURES)
+    joined = '\n'.join(f'  sub {" ".join(names[c] for c in pair)} by {names[ARROWS.get(pair, pair)]};' for pair in [*LIGATURES, *ARROWS])
     spaced = '\n'.join(f'  pos {names[a]} {names[b]} {move};' for (a, b), move in pairs.items())
     return f'languagesystem DFLT dflt;\nlanguagesystem latn dflt;\n' \
            f'feature liga {{\n{joined}\n}} liga;\nfeature kern {{\n{spaced}\n}} kern;\n'
@@ -422,11 +433,11 @@ def check(target):
 
     font = TTFont(target)
     small = 'abcdefghijklmnopqrstuvwxyzáéíóúüñ'
-    needed = small + small.upper() + '0123456789 !¡?¿.,:;…\'"‘’“”«»()-–—/&@#%+=*€$'
+    needed = small + small.upper() + '0123456789 !¡?¿.,:;…\'"‘’“”«»()-–—/&@#%+=*€$<>→←↔⇒'
     missing = [c for c in needed if ord(c) not in font.getBestCmap()]
     joined = {tuple([first, *rest.Component]) for lookup in font['GSUB'].table.LookupList.Lookup
               for table in lookup.SubTable for first, all in table.ligatures.items() for rest in all}
-    missing += [pair for pair in LIGATURES if tuple(f'uni{ord(c):04X}' for c in pair) not in joined]
+    missing += [pair for pair in [*LIGATURES, *ARROWS] if tuple(f'uni{ord(c):04X}' for c in pair) not in joined]
     if missing:
         raise SystemExit(f'Missing in the font: {" ".join(missing)}')
     print(f'{len(font.getBestCmap())} characters, {len(joined)} ligatures, {target.stat().st_size / 1024:.1f} KB')
