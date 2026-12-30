@@ -4,7 +4,7 @@ This repository contains the source for my personal website: a small Vue 3 + Vit
 
 About me
 
-- I'm Jose Manuel Córdoba C. I've worked in IT since 2006 across roles including developer, manager, director and startup founder. This site surfaces my portfolio, writings, and ways to get in touch.
+- I'm Jose Manuel Córdoba C. I've worked in IT since 2006 across roles including developer, engineering manager, CEO and startup founder. This site surfaces my portfolio, writings, and ways to get in touch.
 
 Project purpose
 
@@ -47,7 +47,9 @@ npm run format
 Key files & conventions
 
 - Entry: `src/main.ts` mounts the app and registers the router.
-- Router: `src/router/index.ts` — currently an empty `routes` array; add route records here.
+- Router: `src/router/index.ts` — add route records here.
+- Home page text: `src/content/home.ts`.
+- Journey photos and clips: `src/assets/journey/`. Clips play on large screens with a mouse; other visitors get a circle transition. Every frame of a clip must be a keyframe, so it can follow the scroll.
 - Styles: `src/assets/tailwind.css` and `tailwind.config.js` (Tailwind v4).
 - Use `@/` alias for imports (configured in `vite.config.ts`).
 - Type checking uses `vue-tsc`; prefer `npm run type-check` for CI-style checks.
@@ -60,3 +62,14 @@ Notes for contributors and AI agents
 - See `.github/copilot-instructions.md` for AI-specific guidance and conventions.
 
 If you'd like, I can expand the README with deployment instructions, content guidelines, or a summary of site routes and pages.
+
+## Handwriting
+
+The signature and the font for short notes (`font-hand`, 'Jose Hand') are made by `design/handwriting.py`. To change a letter, edit its points there and run:
+
+```sh
+pip install fonttools brotli
+python3 design/handwriting.py
+```
+
+The font has lowercase letters, accents used in Spanish, digits, basic punctuation, and only J, M and C as capitals.
