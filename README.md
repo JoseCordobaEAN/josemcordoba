@@ -68,6 +68,8 @@ If you'd like, I can expand the README with deployment instructions, content gui
 
 ## Cookies and tracking
 
+Visits are counted with Cloudflare Web Analytics (`src/analytics.ts`), only on the live site. In the Cloudflare dashboard it must stay on "Enable with JS Snippet installation", so the script is not added twice.
+
 The site uses no cookies that need consent, so it has no cookie banner. Before adding an analytics tool, a video, a map or anything else from another company:
 
 - Check what it stores in the browser and what data it sends.

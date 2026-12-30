@@ -24,7 +24,9 @@
       addEventListener(
         'error',
         function (event) {
-          if (event.target.tagName === 'SCRIPT') onSiteFailed()
+          // Ad blockers often stop scripts from other sites, and the page works without them.
+          var src = event.target.tagName === 'SCRIPT' && event.target.src
+          if (src && src.indexOf(location.origin + '/') === 0) onSiteFailed()
         },
         true,
       )

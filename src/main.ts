@@ -1,5 +1,6 @@
 import { createHead } from '@unhead/vue/client'
 import { createWebHistory, START_LOCATION } from 'vue-router'
+import { loadAnalytics } from './analytics'
 import { createSite } from './app'
 import './assets/tailwind.css'
 
@@ -14,6 +15,9 @@ router.onError((_error, to, from) => {
 
 // The page is already in the HTML. Wait for its component, so Vue finds what it expects.
 router.isReady().then(
-  () => app.mount('#app'),
+  () => {
+    app.mount('#app')
+    loadAnalytics(window.location.hostname)
+  },
   () => window.dispatchEvent(new Event('site-failed')),
 )
