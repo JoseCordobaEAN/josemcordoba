@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 
-import { mount } from '@vue/test-utils'
+import { flushPromises, mount } from '@vue/test-utils'
 import App from '../App.vue'
 import router from '../router'
 
@@ -30,6 +30,16 @@ describe('App', () => {
       const hash = new URL(link.attributes('href')!, 'http://localhost').hash
       expect(wrapper.find(hash).exists()).toBe(true)
     }
+  })
+
+  it('links to the privacy notice from the footer', async () => {
+    const wrapper = await mountHome()
+    expect(wrapper.get('footer a').attributes('href')).toBe('/privacy')
+
+    await router.push('/privacy')
+    await flushPromises()
+    expect(wrapper.get('h1').text()).toBe('Privacy and cookies')
+    expect(document.title).toContain('Privacy and cookies')
   })
 
   it('sends unknown addresses to the home page', async () => {

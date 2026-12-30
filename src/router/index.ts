@@ -1,10 +1,19 @@
+import { nextTick } from 'vue'
 import { createRouter, createWebHistory, START_LOCATION } from 'vue-router'
 import HomeView from '@/views/HomeView.vue'
+
+const homeTitle = document.title
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     { path: '/', name: 'home', component: HomeView },
+    {
+      path: '/privacy',
+      name: 'privacy',
+      component: () => import('@/views/PrivacyView.vue'),
+      meta: { title: 'Privacy and cookies' },
+    },
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
   // Go straight to the target with a short cross-fade. Scrolling there would rush through the
@@ -28,8 +37,11 @@ const router = createRouter({
 })
 
 // Move the keyboard and screen readers along with the page.
-router.afterEach((to, from) => {
+router.afterEach(async (to, from) => {
+  document.title = to.meta.title ? `${to.meta.title} · ${homeTitle}` : homeTitle
   if (!to.hash || from === START_LOCATION) return
+  // Coming from another page, the section is only there after the next render.
+  await nextTick()
   const target = document.querySelector<HTMLElement>(to.hash)
   if (!target) return
   target.tabIndex = -1
