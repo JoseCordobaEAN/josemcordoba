@@ -85,6 +85,6 @@ pip install fonttools brotli
 python3 design/handwriting.py
 ```
 
-The font covers English and Spanish: all letters with their accents, digits, punctuation and common symbols. Pairs such as `ll`, `tt` and `th` join by themselves (ligatures). They stop working where CSS `letter-spacing` is set, so use `word-spacing` only.
+The font covers English and Spanish: all letters with their accents, digits, punctuation and common symbols. Pairs such as `ll`, `tt` and `th` join by themselves (ligatures), and `->`, `<-`, `<->` and `=>` become arrows. They stop working where CSS `letter-spacing` is set, so use `word-spacing` only.
 
 Open `design/handwriting-sheet.html` in a browser to see every character. The script stops if one is missing.
