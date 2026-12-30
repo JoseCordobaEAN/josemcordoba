@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developers.cloudflare.com/workers/wrangler/config-schema.json",
+  "name": "josemcordoba",
+  "compatibility_date": "2026-12-01",
+  // Only static files, which Cloudflare serves for free. There is no server code.
+  "assets": {
+    "directory": "./dist",
+    // Unknown addresses open the home page, as the router expects.
+    "not_found_handling": "single-page-application",
+  },
+}
