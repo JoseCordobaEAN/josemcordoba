@@ -42,5 +42,12 @@ const reached = useInView(useTemplateRef<HTMLElement>('section'), 0, '50%')
       </p>
     </div>
     <DepthCarousel :open="reached" class="mt-10 md:mt-12" />
+    <p class="mt-10 text-center">
+      <RouterLink
+        to="/experience"
+        class="inline-block py-3 font-medium underline decoration-accent decoration-2 underline-offset-8 transition-colors hover:text-accent"
+        >See all my roles</RouterLink
+      >
+    </p>
   </section>
 </template>

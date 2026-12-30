@@ -2,12 +2,12 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import JcMark from '@/components/JcMark.vue'
 
-const links = [
-  { label: 'AI', hash: '#ai' },
-  { label: 'Impact', hash: '#impact' },
-  { label: 'Leadership', hash: '#leadership' },
-  { label: 'Background', hash: '#background' },
-  { label: 'Contact', hash: '#contact' },
+const links: { label: string; to: { path: string; hash?: string } }[] = [
+  { label: 'AI', to: { path: '/', hash: '#ai' } },
+  { label: 'Impact', to: { path: '/', hash: '#impact' } },
+  { label: 'Leadership', to: { path: '/', hash: '#leadership' } },
+  { label: 'Experience', to: { path: '/experience' } },
+  { label: 'Contact', to: { path: '/', hash: '#contact' } },
 ]
 
 // Match the section behind the header: sections marked data-tone="dark" get light text.
@@ -71,11 +71,17 @@ onBeforeUnmount(() => {
       </RouterLink>
       <nav aria-label="Main navigation">
         <ul class="flex flex-wrap gap-x-2 text-[0.8125rem] sm:gap-x-6 sm:text-base">
-          <li v-for="link in links" :key="link.hash">
+          <li v-for="link in links" :key="link.label">
             <RouterLink
-              :to="{ path: '/', hash: link.hash }"
+              :to="link.to"
               class="inline-block py-2.5 transition-colors zoomed:py-1"
-              :class="dark ? 'hover:text-highlight' : 'hover:text-accent'"
+              :class="[
+                dark ? 'hover:text-highlight' : 'hover:text-accent',
+                {
+                  'underline decoration-2 underline-offset-8':
+                    $route.path === link.to.path && !link.to.hash,
+                },
+              ]"
               >{{ link.label }}</RouterLink
             >
           </li>

@@ -20,6 +20,16 @@ export const routes: RouteRecordRaw[] = [
     },
   },
   {
+    path: '/experience',
+    name: 'experience',
+    component: () => import('@/views/ExperienceView.vue'),
+    meta: {
+      title: 'Experience',
+      description:
+        'The roles of Jose Manuel Córdoba Castillo since 2006: engineering management, software development, startups and teaching, from Bogotá to Málaga.',
+    },
+  },
+  {
     path: '/privacy',
     name: 'privacy',
     component: () => import('@/views/PrivacyView.vue'),
