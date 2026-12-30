@@ -10,6 +10,9 @@
 
 @custom-variant short (@media (max-height: 31rem));
 
+/* A computer screen zoomed in to about 300% or more. */
+@custom-variant zoomed (@media (max-width: 40rem) and (max-height: 26rem));
+
 /* Jose's handwriting, for short notes in lowercase. Made by design/handwriting.py. */
 @font-face {
   font-family: 'Jose Hand';
@@ -40,9 +43,17 @@ html {
   color: white;
 }
 
+/* A dark ring with a light one inside it, so one of the two shows on every background. */
 :focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 4px;
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px white;
+}
+
+/* Sections take the focus after a menu link, so the next Tab continues there. */
+section:focus {
+  outline: none;
+  box-shadow: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {

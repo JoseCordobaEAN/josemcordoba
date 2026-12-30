@@ -230,7 +230,7 @@ function imageStyle(index: number) {
           />
         </picture>
         <div
-          class="absolute inset-0 bg-linear-to-t from-ink to-transparent to-45% wide:bg-linear-to-r wide:from-ink/90 wide:via-ink/65 wide:via-35% wide:to-60%"
+          class="absolute inset-0 bg-linear-to-t from-ink to-transparent to-45% zoomed:bg-ink/70 wide:bg-linear-to-r wide:from-ink/90 wide:via-ink/65 wide:via-35% wide:to-60%"
         />
       </div>
       <div

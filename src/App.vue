@@ -5,6 +5,11 @@ import SiteHeader from '@/components/SiteHeader.vue'
 
 <template>
   <div class="flex min-h-screen flex-col">
+    <RouterLink
+      :to="{ path: '/', hash: '#ai' }"
+      class="fixed top-3 left-3 z-30 rounded-full bg-white px-6 py-3 font-medium text-ink not-focus:sr-only"
+      >Skip the introduction</RouterLink
+    >
     <SiteHeader />
     <main class="grow">
       <RouterView />

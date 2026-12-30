@@ -5,11 +5,11 @@ const { focusable = true } = defineProps<{ focusable?: boolean }>()
 </script>
 
 <template>
-  <div class="flex flex-wrap items-center gap-x-8 gap-y-2">
+  <div class="flex flex-wrap items-center gap-x-8 gap-y-2 zoomed:gap-y-0 zoomed:text-sm">
     <a
       :href="linkedInUrl"
       :tabindex="focusable ? undefined : -1"
-      class="rounded-full bg-accent px-7 py-3.5 font-medium text-white transition-colors hover:bg-ink"
+      class="rounded-full bg-accent px-7 py-3.5 zoomed:px-5 zoomed:py-2 font-medium text-white transition-colors hover:bg-ink"
       >Start a conversation on LinkedIn</a
     >
     <RouterLink

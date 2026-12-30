@@ -49,7 +49,7 @@ onBeforeUnmount(() => {
 
 <template>
   <header
-    class="fixed inset-x-0 top-0 z-20 transition-colors duration-150"
+    class="fixed inset-x-0 top-0 z-20 transition-colors duration-150 zoomed:absolute"
     :class="dark ? 'text-white' : 'text-ink'"
   >
     <!-- Taller than the header, so the tint fades out below the text instead of ending in a line. -->
@@ -60,21 +60,21 @@ onBeforeUnmount(() => {
     />
     <div
       class="relative mx-auto flex w-full max-w-page flex-wrap items-center justify-between gap-x-3 px-6 transition-[padding] duration-300 max-[24rem]:px-4 md:px-10"
-      :class="scrolled ? 'py-2' : 'py-6'"
+      :class="scrolled ? 'py-2' : 'py-6 zoomed:py-0'"
     >
       <RouterLink to="/" class="py-1">
         <span
           class="font-hand text-4xl leading-none [word-spacing:0.12em] whitespace-nowrap max-lg:sr-only"
           >Jose Manuel Córdoba Castillo</span
         >
-        <JcMark class="h-9 w-auto lg:hidden" />
+        <JcMark class="h-9 w-auto zoomed:h-6 lg:hidden" />
       </RouterLink>
       <nav aria-label="Main navigation">
         <ul class="flex flex-wrap gap-x-2 text-[0.8125rem] sm:gap-x-6 sm:text-base">
           <li v-for="link in links" :key="link.hash">
             <RouterLink
               :to="{ path: '/', hash: link.hash }"
-              class="inline-block py-2.5 transition-colors"
+              class="inline-block py-2.5 transition-colors zoomed:py-1"
               :class="dark ? 'hover:text-highlight' : 'hover:text-accent'"
               >{{ link.label }}</RouterLink
             >

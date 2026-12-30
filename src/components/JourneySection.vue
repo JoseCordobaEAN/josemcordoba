@@ -133,7 +133,7 @@ onBeforeUnmount(() => {
       <div class="@container relative mx-auto h-full max-w-page">
         <JourneyArt
           :moving="time < 1 && !paused"
-          class="absolute top-28 left-1/2 size-[min(84vw,42svh,100svh-26.5rem)] md:size-[min(84vw,56svh)] -translate-x-1/2 wide:top-1/2 wide:right-10 wide:left-auto wide:size-[min(44cqw,74svh)] wide:translate-x-0 wide:-translate-y-1/2"
+          class="absolute top-28 left-1/2 zoomed:hidden size-[min(84vw,42svh,100svh-26.5rem)] md:size-[min(84vw,56svh)] -translate-x-1/2 wide:top-1/2 wide:right-10 wide:left-auto wide:size-[min(44cqw,74svh)] wide:translate-x-0 wide:-translate-y-1/2"
         />
         <JourneyPhotos
           :time="time"
@@ -142,12 +142,14 @@ onBeforeUnmount(() => {
         />
 
         <div
-          class="absolute inset-x-6 bottom-8 wide:inset-x-auto wide:top-0 wide:bottom-0 wide:left-10 wide:flex wide:w-[46%] wide:flex-col wide:justify-center short:pt-12"
+          class="absolute inset-x-6 bottom-8 zoomed:bottom-2 wide:inset-x-auto wide:top-0 wide:bottom-0 wide:left-10 wide:flex wide:w-[46%] wide:flex-col wide:justify-center short:pt-12"
           :style="captionStyle(0)"
         >
-          <p class="rise text-muted wide:text-lg short:hidden">{{ hero.eyebrow }}</p>
+          <p class="rise text-muted max-[22rem]:hidden wide:text-lg short:hidden">
+            {{ hero.eyebrow }}
+          </p>
           <h1
-            class="rise rise-2 isolate mt-3 text-[clamp(2.5rem,6.2cqw,8rem)] leading-none font-medium tracking-[-0.04em] text-balance wide:mt-5"
+            class="rise rise-2 isolate mt-3 text-[clamp(2.5rem,6.2cqw,8rem)] leading-none font-medium tracking-[-0.04em] text-balance wide:mt-5 zoomed:text-2xl"
           >
             {{ hero.headline.slice(0, circled)
             }}<span class="relative inline-block"
@@ -164,7 +166,7 @@ onBeforeUnmount(() => {
           >
             {{ hero.intro }}
           </p>
-          <CtaButtons class="rise rise-3 mt-6 wide:mt-9" :focusable="isActive(0)" />
+          <CtaButtons class="rise rise-3 mt-6 wide:mt-9 zoomed:mt-2" :focusable="isActive(0)" />
         </div>
 
         <button
@@ -183,11 +185,11 @@ onBeforeUnmount(() => {
         <div
           v-for="(caption, index) in journey"
           :key="caption"
-          class="absolute inset-x-6 bottom-16 text-white wide:inset-x-auto wide:top-0 wide:bottom-0 wide:left-10 wide:flex wide:w-[44%] wide:flex-col wide:items-start wide:justify-center"
+          class="absolute inset-x-6 bottom-16 text-white zoomed:bottom-4 wide:inset-x-auto wide:top-0 wide:bottom-0 wide:left-10 wide:flex wide:w-[44%] wide:flex-col wide:items-start wide:justify-center"
           :style="captionStyle(index + 1)"
         >
           <p
-            class="text-[clamp(1.875rem,4.3cqw,5.5rem)] leading-[1.08] font-medium tracking-[-0.03em] text-balance"
+            class="text-[clamp(1.875rem,4.3cqw,5.5rem)] leading-[1.08] font-medium tracking-[-0.03em] text-balance zoomed:text-2xl"
           >
             {{ caption }}
           </p>

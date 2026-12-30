@@ -27,4 +27,13 @@ const router = createRouter({
   },
 })
 
+// Move the keyboard and screen readers along with the page.
+router.afterEach((to, from) => {
+  if (!to.hash || from === START_LOCATION) return
+  const target = document.querySelector<HTMLElement>(to.hash)
+  if (!target) return
+  target.tabIndex = -1
+  target.focus({ preventScroll: true })
+})
+
 export default router

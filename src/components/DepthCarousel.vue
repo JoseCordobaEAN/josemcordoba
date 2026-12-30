@@ -41,7 +41,8 @@ function draw() {
     const away = Math.abs(distance)
     const card = item.firstElementChild as HTMLElement
     const hidden = away > 5
-    item.style.visibility = hidden ? 'hidden' : ''
+    // Only out of sight: screen readers can still go through the whole list.
+    item.style.opacity = hidden ? '0' : ''
     if (hidden) return
     item.style.zIndex = `${100 - Math.round(away * 10)}`
     // At 0 every card would sit in the middle. The further open, the more they spread and turn.
@@ -82,6 +83,21 @@ watch(
     opening = requestAnimationFrame(step)
   },
 )
+
+// Read out after a button or arrow key, but not while swiping through many cards.
+const announcement = ref('')
+
+let aim = { index: first, until: 0 }
+
+function move(step: 1 | -1) {
+  // Quick presses add up, even while the cards are still on their way.
+  const from = performance.now() < aim.until ? aim.index : active.value
+  const index = Math.min(places.length - 1, Math.max(0, from + step))
+  aim = { index, until: performance.now() + 500 }
+  const place = places[index]!
+  announcement.value = `${place.name}, ${place.role}`
+  go(index)
+}
 
 function go(index: number) {
   const target = Math.min(places.length - 1, Math.max(0, index))
@@ -146,7 +162,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="relative" role="group" aria-label="Companies, universities and projects">
+  <div class="relative">
     <!-- A hint for the mouse, gone after the first move. -->
     <p
       aria-hidden="true"
@@ -169,8 +185,8 @@ onBeforeUnmount(() => {
       :class="dragging ? 'cursor-grabbing' : 'cursor-grab snap-x snap-mandatory'"
       @scroll.passive="onScroll"
       @pointerdown="onPointerDown"
-      @keydown.left.prevent="go(active - 1)"
-      @keydown.right.prevent="go(active + 1)"
+      @keydown.left.prevent="move(-1)"
+      @keydown.right.prevent="move(1)"
     >
       <li
         v-for="(place, index) in places"
@@ -180,7 +196,7 @@ onBeforeUnmount(() => {
         @click="onCardClick(index)"
       >
         <article
-          class="card relative flex h-96 flex-col overflow-hidden rounded-3xl p-7"
+          class="card relative flex h-full min-h-96 flex-col overflow-hidden rounded-3xl p-7"
           :class="looks[place.kind]"
         >
           <p class="flex justify-between gap-4 text-sm">
@@ -216,13 +232,14 @@ onBeforeUnmount(() => {
       </li>
     </ul>
 
+    <p class="sr-only" aria-live="polite">{{ announcement }}</p>
     <div class="mt-2 flex items-center justify-center gap-5">
       <button
         type="button"
-        aria-label="Newer"
-        :disabled="active === 0"
-        class="grid size-12 cursor-pointer place-items-center rounded-full border border-line transition-colors hover:bg-white disabled:cursor-default disabled:opacity-35 disabled:hover:bg-transparent"
-        @click="go(active - 1)"
+        aria-label="Newer place"
+        :aria-disabled="active === 0"
+        class="grid size-12 cursor-pointer place-items-center rounded-full border border-line transition-colors hover:bg-white aria-disabled:cursor-default aria-disabled:opacity-35 aria-disabled:hover:bg-transparent"
+        @click="move(-1)"
       >
         <svg
           viewBox="0 0 24 24"
@@ -242,10 +259,10 @@ onBeforeUnmount(() => {
       </p>
       <button
         type="button"
-        aria-label="Older"
-        :disabled="active === places.length - 1"
-        class="grid size-12 cursor-pointer place-items-center rounded-full border border-line transition-colors hover:bg-white disabled:cursor-default disabled:opacity-35 disabled:hover:bg-transparent"
-        @click="go(active + 1)"
+        aria-label="Older place"
+        :aria-disabled="active === places.length - 1"
+        class="grid size-12 cursor-pointer place-items-center rounded-full border border-line transition-colors hover:bg-white aria-disabled:cursor-default aria-disabled:opacity-35 aria-disabled:hover:bg-transparent"
+        @click="move(1)"
       >
         <svg
           viewBox="0 0 24 24"
