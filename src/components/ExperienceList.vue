@@ -34,7 +34,7 @@ const shown = computed(() => {
     <p role="status" class="mt-4 text-muted">
       Showing {{ shown.length }} of {{ roles.length }} roles
     </p>
-    <ol class="mt-8 border-b border-line">
+    <ol class="isolate mt-8 border-b border-line">
       <li v-for="role in shown" :key="role.name" class="border-t border-line">
         <ExperienceItem :role="role" />
       </li>

@@ -20,7 +20,7 @@ describe('App', () => {
     expect(wrapper.get('h1').text()).toBe('I lead teams through the shift to AI.')
   })
 
-  it('has a matching section for every navigation link', async () => {
+  it('has a matching section or page for every navigation link', async () => {
     const wrapper = await mountHome()
     const links = wrapper.findAll('nav a')
 
@@ -28,12 +28,15 @@ describe('App', () => {
       'AI',
       'Impact',
       'Leadership',
-      'Background',
+      'Experience',
       'Contact',
     ])
     for (const link of links) {
-      const hash = new URL(link.attributes('href')!, 'http://localhost').hash
-      expect(wrapper.find(hash).exists()).toBe(true)
+      const { hash, pathname } = new URL(link.attributes('href')!, 'http://localhost')
+      const exists = hash
+        ? wrapper.find(hash).exists()
+        : pages.some(({ path }) => path === pathname)
+      expect(exists).toBe(true)
     }
   })
 
@@ -62,7 +65,7 @@ describe('built pages', () => {
     new DOMParser().parseFromString(await renderPage(path, template), 'text/html')
 
   it('lists every page with a fixed address', () => {
-    expect(pages.map(({ path }) => path)).toEqual(['/', '/privacy'])
+    expect(pages.map(({ path }) => path)).toEqual(['/', '/experience', '/privacy'])
   })
 
   it.each(pages)('has the text and its own details at $path', async ({ path }) => {
