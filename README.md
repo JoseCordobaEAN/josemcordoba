@@ -49,6 +49,7 @@ Key files & conventions
 - Entry: `src/main.ts` mounts the app and registers the router.
 - Router: `src/router/index.ts` — add route records here.
 - Home page text: `src/content/home.ts`.
+- Privacy notice: `src/views/PrivacyView.vue`.
 - Journey photos and clips: `src/assets/journey/`. Clips play on large screens with a mouse; other visitors get a circle transition. Every frame of a clip must be a keyframe, so it can follow the scroll.
 - Styles: `src/assets/tailwind.css` and `tailwind.config.js` (Tailwind v4).
 - Use `@/` alias for imports (configured in `vite.config.ts`).
@@ -62,6 +63,14 @@ Notes for contributors and AI agents
 - See `.github/copilot-instructions.md` for AI-specific guidance and conventions.
 
 If you'd like, I can expand the README with deployment instructions, content guidelines, or a summary of site routes and pages.
+
+## Cookies and tracking
+
+The site uses no cookies that need consent, so it has no cookie banner. Before adding an analytics tool, a video, a map or anything else from another company:
+
+- Check what it stores in the browser and what data it sends.
+- If it needs consent, block it until the visitor accepts. Rejecting must be as easy as accepting.
+- Update the privacy notice and its date in the same change.
 
 ## Handwriting
 
