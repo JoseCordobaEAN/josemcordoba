@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import SiteFooter from '@/components/SiteFooter.vue'
 import SiteHeader from '@/components/SiteHeader.vue'
+import { usePageHead } from '@/pageHead'
+
+usePageHead()
 </script>
 
 <template>

@@ -19,12 +19,18 @@ const file = (name: string) => files[`/src/assets/journey/${name}`]!
 
 // Phones, tablets and visitors who save data or prefer less motion keep the circle transition,
 // and never download the clips.
-const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } }
-const canPlayFilm =
-  !connection?.saveData &&
-  window.matchMedia?.(
-    '(min-width: 64rem) and (pointer: fine) and (prefers-reduced-motion: no-preference)',
-  ).matches
+// Off in the built page, because only the browser knows.
+const film = ref(false)
+
+function canPlayFilm() {
+  const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } }
+  return (
+    !connection?.saveData &&
+    window.matchMedia?.(
+      '(min-width: 64rem) and (pointer: fine) and (prefers-reduced-motion: no-preference)',
+    ).matches
+  )
+}
 
 // Clip 1 joins the first two photos, clip 2 the next two, and so on, with no gaps. Each rushes into
 // the yellow circle and barely moves in its last second, so the timing evens out the speed.
@@ -69,9 +75,7 @@ const clips = [
       [1, 4],
     ] as const,
   },
-]
-  .filter(() => canPlayFilm)
-  .map((clip) => ({ ...clip, src: file(`${clip.name}.mp4`) }))
+].map((clip) => ({ ...clip, src: file(`${clip.name}.mp4`) }))
 
 // `x`, `y` and `r` place the yellow circle, as fractions of the photo (`r` of its width).
 // `crop` is the part of the photo kept on narrow screens.
@@ -148,6 +152,8 @@ async function loadClips() {
 
 // Let the page and its photos load first.
 onMounted(() => {
+  film.value = canPlayFilm() ?? false
+  if (!film.value) return
   if (document.readyState === 'complete') loadClips()
   else window.addEventListener('load', loadClips, { once: true, signal: downloads.signal })
 })
@@ -200,7 +206,7 @@ function imageStyle(index: number) {
   const underClip = playable.value[playing] && (index === playing || index === playing + 1)
   const camera = underClip ? 1 : distance > 0 ? 6 ** distance : 1 - distance * 0.35
   // The clips start and end on the exact photos, so those cannot drift.
-  const slowPush = clips.length ? 1 : 1.05 + (drift - (index + 1)) * 0.05
+  const slowPush = film.value ? 1 : 1.05 + (drift - (index + 1)) * 0.05
   return {
     objectPosition: `${photos[index]!.crop * 100}% 50%`,
     transformOrigin: `${x}px ${y}px`,
@@ -239,7 +245,7 @@ function imageStyle(index: number) {
       />
     </div>
     <JourneyClip
-      v-for="(clip, index) in clips"
+      v-for="(clip, index) in film ? clips : []"
       :key="clip.name"
       :src="sources[index]"
       :timing="clip.timing"

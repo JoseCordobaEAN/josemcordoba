@@ -60,6 +60,11 @@ const timed = strokes.map((stroke) => {
   opacity: 1;
 }
 
+:root:not(.js) .track {
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .written .track {
     transition:

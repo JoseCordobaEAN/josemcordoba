@@ -19,7 +19,8 @@ export function useHeroMotion(
   isActive: () => boolean,
 ): HeroMotion {
   const angle = ref(0.6)
-  const open = ref(1)
+  // Closed in the built page, so it does not show open for a moment before it sweeps into place.
+  const open = ref(0)
   let frame = 0
   let last = 0
   let elapsed = 0
@@ -58,8 +59,10 @@ export function useHeroMotion(
 
   onMounted(() => {
     enabled = window.matchMedia?.('(prefers-reduced-motion: no-preference)').matches ?? false
-    if (!enabled) return
-    open.value = 0
+    if (!enabled) {
+      open.value = 1
+      return
+    }
     window.addEventListener('pointermove', onPointerMove, { passive: true })
     update()
   })

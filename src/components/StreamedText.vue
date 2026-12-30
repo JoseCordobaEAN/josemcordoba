@@ -34,7 +34,8 @@ const { words } = defineProps<{
 
 /* `--wait` holds back a whole block until the one before it is done. */
 @media (prefers-reduced-motion: no-preference) {
-  .text {
+  /* `js` is on the page while its script works. Without it the text must stay readable. */
+  :root.js .text {
     opacity: 0;
   }
 

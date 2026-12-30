@@ -12,8 +12,8 @@ Skills
 
 Big picture
 
-- Frontend SPA built with Vue 3 + Vite + TypeScript. Entrypoint: [src/main.ts](src/main.ts#L1).
-- Router lives at [src/router/index.ts](src/router/index.ts#L1) — currently an empty route list; add routes here.
+- Frontend SPA built with Vue 3 + Vite + TypeScript. Entrypoint: [src/main.ts](src/main.ts#L1). `npm run build` also writes every page to its own HTML file, so components must work without `window` or `document` during setup.
+- Router lives at [src/router/index.ts](src/router/index.ts#L1) — add routes here, each with a `description` (and usually a `title`) in `meta`.
 - Styling uses Tailwind; the compiled CSS is imported from [src/assets/tailwind.css](src/assets/tailwind.css).
 - Dev server and build are handled by Vite; alias `@` -> `src` is defined in [vite.config.ts](vite.config.ts#L1).
 
@@ -41,7 +41,7 @@ Project-specific conventions
 - Type checking: prefer `vue-tsc` for project-level checks rather than `tsc` (see `type-check` script).
 - Linting: both `oxlint` and `eslint` are present; use the existing scripts to fix issues (`--fix` enabled).
 - Test environment: Vitest uses `jsdom` in [vitest.config.ts](vitest.config.ts#L1) — write tests assuming DOM APIs are available.
-- Routing: Router is initialized in `src/router/index.ts` with `createWebHistory(import.meta.env.BASE_URL)`; add route records to the `routes` array.
+- Routing: `createAppRouter` in `src/router/index.ts` creates the router; add route records to the `routes` array.
 - Aliases: Use `@/` to import from `src` (configured in `vite.config.ts`) instead of relative import chains.
 
 Integration points & external tools
@@ -70,7 +70,7 @@ Guidelines for code-gen and patches
 
 Examples
 
-- Add a route: edit `src/router/index.ts` and push `{ path: '/about', component: () => import('@/views/About.vue') }` into `routes`.
+- Add a route: edit `src/router/index.ts` and push `{ path: '/about', component: () => import('@/views/About.vue'), meta: { title: 'About', description: '…' } }` into `routes`.
 - Run tests: `npm run test:unit` (Vitest will run with `jsdom`).
 
 If anything here is unclear or you want more detail (testing patterns, release steps, or component conventions), tell me which area to expand.
